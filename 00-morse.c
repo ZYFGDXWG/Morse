@@ -24,16 +24,9 @@
 #define COUNT_I_LIST 3
 #define COUNT_J_LIST 4
 #define STD_MORSE_LIST_LETTER_LONG 4
-struct Struct
-{
-	static const char*const morse_list[MORSE_LIST_LONG];
-	static const char morse_char_list[MORSE_CHAR_LIST_LONG];
-	static unsigned char morse_static_cinch[CINCH_LONG];
-	static unsigned char list[LIST_LONG];
-	size_t size;
-	size_t count;
-};
-const char*const Struct::morse_list[MORSE_LIST_LONG]=
+size_t size;
+size_t count;
+const char*const morse_list[MORSE_LIST_LONG]=
 {
 	".-","-...","-.-.","-..",".","..-.","--.","....","..",".---","-.-",".-..","--","-.",
 	"---",".--.","--.-",".-.","...","-","..-","...-",".--","-..-","-.--","--..",
@@ -41,19 +34,19 @@ const char*const Struct::morse_list[MORSE_LIST_LONG]=
 	"--..--",".-.-.-","..--..",".----.","-.-.--","-..-.","-.--.","-.--.-",
 	".-...","---...","-.-.-.","-...-",".-.-.","-....-","..--.-",".-..-.",".--.-."
 };
-const char Struct::morse_char_list[MORSE_CHAR_LIST_LONG]=
+const char morse_char_list[MORSE_CHAR_LIST_LONG]=
 {
 	',','.','?','\'','!','/','(',')','&',':',';','=','+','-','_','\"','@',
 };
-unsigned char Struct::morse_static_cinch[CINCH_LONG]={0};
-unsigned char Struct::list[LIST_LONG]={0};
-char to_check(struct Struct*ULL)
+unsigned char morse_static_cinch[CINCH_LONG]={0};
+unsigned char list[LIST_LONG]={0};
+char to_check()
 {
-	memset(ULL->list,0,LIST_LONG);
+	memset(list,0,LIST_LONG);
 	printf("CheckMode\n");
 	fflush(stdout);
 	while(getchar()!='\n');
-	char*wait_ch=(char*)calloc(ULL->size,1);
+	char*wait_ch=(char*)calloc(size,1);
 	if(wait_ch==NULL)
 	{
 		printf("NULL");
@@ -67,16 +60,16 @@ char to_check(struct Struct*ULL)
 	}
 	do
 	{
-		ULL->size=1024;
-		ULL->count=0;
+		size=1024;
+		count=0;
 		do
 		{
-			ULL->list[CIN_LIST]=(char)getchar();
+			list[CIN_LIST]=(char)getchar();
 			run:
-			if(ULL->size==ULL->count)
+			if(size==count)
 			{
-				ULL->size<<=1;
-				char*fwait_ch=(char*)realloc(wait_ch,ULL->size);
+				size<<=1;
+				char*fwait_ch=(char*)realloc(wait_ch,size);
 				if(fwait_ch==NULL)
 				{
 					printf("NULL");
@@ -90,31 +83,31 @@ char to_check(struct Struct*ULL)
 				}
 				wait_ch=fwait_ch;
 			}
-			switch(ULL->list[CIN_LIST])
+			switch(list[CIN_LIST])
 			{
 				case'!':
 					goto finish;
 				case'^':
 				case'+':
 				case'.':
-					wait_ch[ULL->count++]='.';
+					wait_ch[count++]='.';
 					continue;
 				case'_':
 				case'-':
 				case',':
-					wait_ch[ULL->count++]='-';
+					wait_ch[count++]='-';
 					continue;
 				case'\n':
-					wait_ch[ULL->count++]='\n';
+					wait_ch[count++]='\n';
 					continue;
 				case' ':
-					wait_ch[ULL->count]=' ';
-					while((ULL->list[CIN_LIST]=getchar())==' ')
+					wait_ch[count]=' ';
+					while((list[CIN_LIST]=getchar())==' ')
 					{
-						if(ULL->size==(++ULL->count))
+						if(size==(++count))
 						{
-							ULL->size<<=1;
-							char*fwait_ch=(char*)realloc(wait_ch,ULL->size);
+							size<<=1;
+							char*fwait_ch=(char*)realloc(wait_ch,size);
 							if(fwait_ch==NULL)
 							{
 								printf("NULL");
@@ -128,174 +121,174 @@ char to_check(struct Struct*ULL)
 							}
 							wait_ch=fwait_ch;
 						}
-						wait_ch[ULL->count]='#';
+						wait_ch[count]='#';
 					}
-					++ULL->count;
+					++count;
 					goto run;
 				case'[':
 				case'#':
-					ULL->list[CIN_LIST]=getchar();
-					if(ULL->list[CIN_LIST]=='e')
+					list[CIN_LIST]=getchar();
+					if(list[CIN_LIST]=='e')
 					{
-						ULL->list[IFIN_LIST]=getchar();
-						if(ULL->list[IFIN_LIST]=='n')
+						list[IFIN_LIST]=getchar();
+						if(list[IFIN_LIST]=='n')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='d')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='d')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 								{
 									free(wait_ch);
 									wait_ch=NULL;
 									return'e';
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								goto run;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							goto run;
 						}
-						if(ULL->list[IFIN_LIST]=='x')
+						if(list[IFIN_LIST]=='x')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='i')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='i')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='t')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='t')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 									{
 										free(wait_ch);
 										wait_ch=NULL;
 										return'e';
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									goto run;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								goto run;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							goto run;
 						}
-						ungetc(ULL->list[IFIN_LIST],stdin);
+						ungetc(list[IFIN_LIST],stdin);
 						goto run;
 					}
-					if(ULL->list[CIN_LIST]=='m')
+					if(list[CIN_LIST]=='m')
 					{
-						ULL->list[IFIN_LIST]=getchar();
-						if(ULL->list[IFIN_LIST]=='o')
+						list[IFIN_LIST]=getchar();
+						if(list[IFIN_LIST]=='o')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='r')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='r')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='s')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='s')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='e')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='e')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 										{
 											free(wait_ch);
 											wait_ch=NULL;
 											return'm';
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										goto run;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									goto run;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								goto run;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							goto run;
 						}
-						ungetc(ULL->list[IFIN_LIST],stdin);
+						ungetc(list[IFIN_LIST],stdin);
 						goto run;
 					}
-					if(ULL->list[CIN_LIST]=='l')
+					if(list[CIN_LIST]=='l')
 					{
-						ULL->list[IFIN_LIST]=getchar();
-						if(ULL->list[IFIN_LIST]=='e')
+						list[IFIN_LIST]=getchar();
+						if(list[IFIN_LIST]=='e')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='t')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='t')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='t')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='t')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='e')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='e')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]=='r')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]=='r')
 										{
-											ULL->list[IFIN_LIST]=getchar();
-											if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+											list[IFIN_LIST]=getchar();
+											if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 											{
 												free(wait_ch);
 												wait_ch=NULL;
 												return'l';
 											}
-											ungetc(ULL->list[IFIN_LIST],stdin);
+											ungetc(list[IFIN_LIST],stdin);
 											goto run;
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										goto run;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									goto run;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								goto run;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							goto run;
 						}
-						ungetc(ULL->list[IFIN_LIST],stdin);
+						ungetc(list[IFIN_LIST],stdin);
 						goto run;
 					}
-					if(ULL->list[CIN_LIST]=='b'&&ULL->count>0)
+					if(list[CIN_LIST]=='b'&&count>0)
 					{
-						ULL->list[CIN_LIST]=getchar();
-						if(ULL->list[CIN_LIST]=='a')
+						list[CIN_LIST]=getchar();
+						if(list[CIN_LIST]=='a')
 						{
-							ULL->list[CIN_LIST]=getchar();
-							if(ULL->list[CIN_LIST]=='c')
+							list[CIN_LIST]=getchar();
+							if(list[CIN_LIST]=='c')
 							{
-								ULL->list[CIN_LIST]=getchar();
-								if(ULL->list[CIN_LIST]=='k')
+								list[CIN_LIST]=getchar();
+								if(list[CIN_LIST]=='k')
 								{
-									ULL->list[CIN_LIST]=getchar();
-									if(ULL->list[CIN_LIST]==']'||ULL->list[CIN_LIST]=='#')
+									list[CIN_LIST]=getchar();
+									if(list[CIN_LIST]==']'||list[CIN_LIST]=='#')
 									{
-										--ULL->count;
-										if(wait_ch[ULL->count]=='#')
+										--count;
+										if(wait_ch[count]=='#')
 										{
-											wait_ch[ULL->count]=' ';
+											wait_ch[count]=' ';
 											continue;
 										}
-										wait_ch[ULL->count]='\0';
+										wait_ch[count]='\0';
 										continue;
 									}
-									if(ULL->list[CIN_LIST]=='l')
+									if(list[CIN_LIST]=='l')
 									{
-										ULL->list[CIN_LIST]=getchar();
-										if(ULL->list[CIN_LIST]=='n')
+										list[CIN_LIST]=getchar();
+										if(list[CIN_LIST]=='n')
 										{
-											ULL->list[CIN_LIST]=getchar();
-											if(ULL->list[CIN_LIST]==']'||ULL->list[CIN_LIST]=='#')
+											list[CIN_LIST]=getchar();
+											if(list[CIN_LIST]==']'||list[CIN_LIST]=='#')
 											{
-												while(wait_ch[--ULL->count]!='\n')
+												while(wait_ch[--count]!='\n')
 												{
-													wait_ch[ULL->count]='\0';
-													if(ULL->count==0)
+													wait_ch[count]='\0';
+													if(count==0)
 														break;
 												}
 												continue;
@@ -304,27 +297,27 @@ char to_check(struct Struct*ULL)
 										}
 										goto run;
 									}
-									if(ULL->list[CIN_LIST]>='0'&&ULL->list[CIN_LIST]<='9')
+									if(list[CIN_LIST]>='0'&&list[CIN_LIST]<='9')
 									{
-										if((unsigned int)((ULL->list[CIN_LIST]-'0')*100)>(unsigned int)ULL->count)
-											ULL->list[CIN_LIST]=(ULL->count/100)+'0';
-										ULL->count-=((ULL->list[CIN_LIST]-'0')*100);
-										ULL->list[CIN_LIST]=getchar();
-										if(ULL->list[CIN_LIST]>='0'&&ULL->list[CIN_LIST]<='9')
+										if((unsigned int)((list[CIN_LIST]-'0')*100)>(unsigned int)count)
+											list[CIN_LIST]=(count/100)+'0';
+										count-=((list[CIN_LIST]-'0')*100);
+										list[CIN_LIST]=getchar();
+										if(list[CIN_LIST]>='0'&&list[CIN_LIST]<='9')
 										{
-											if((unsigned int)((ULL->list[CIN_LIST]-'0')*10)>(unsigned int)ULL->count)
-												ULL->list[CIN_LIST]=((ULL->count/10)+'0');
-											ULL->count-=((ULL->list[CIN_LIST]-'0')*10);
-											ULL->list[CIN_LIST]=getchar();
-											if(ULL->list[CIN_LIST]>='0'&&ULL->list[CIN_LIST]<='9')
+											if((unsigned int)((list[CIN_LIST]-'0')*10)>(unsigned int)count)
+												list[CIN_LIST]=((count/10)+'0');
+											count-=((list[CIN_LIST]-'0')*10);
+											list[CIN_LIST]=getchar();
+											if(list[CIN_LIST]>='0'&&list[CIN_LIST]<='9')
 											{
-												if((unsigned int)(ULL->list[CIN_LIST]-'0')>(unsigned int)ULL->count)
-													ULL->list[CIN_LIST]=(ULL->count+'0');
-												ULL->count-=(ULL->list[CIN_LIST]-'0');
-												ULL->list[CIN_LIST]=getchar();
-												if(ULL->list[CIN_LIST]==']'||ULL->list[CIN_LIST]=='#')
+												if((unsigned int)(list[CIN_LIST]-'0')>(unsigned int)count)
+													list[CIN_LIST]=(count+'0');
+												count-=(list[CIN_LIST]-'0');
+												list[CIN_LIST]=getchar();
+												if(list[CIN_LIST]==']'||list[CIN_LIST]=='#')
 												{
-													wait_ch[ULL->count]='\0';
+													wait_ch[count]='\0';
 													continue;
 												}
 												goto run;
@@ -348,7 +341,7 @@ char to_check(struct Struct*ULL)
 		}
 		while(1);
 		finish:
-		wait_ch[ULL->count]='\0';
+		wait_ch[count]='\0';
 		printf("%s!",wait_ch);
 		fflush(stdout);
 		while(getchar()!='\n');
@@ -358,13 +351,13 @@ char to_check(struct Struct*ULL)
 	wait_ch=NULL;
 	return'm';
 }
-char to_lette(struct Struct*ULL)
+char to_lette()
 {
-	memset(ULL->list,0,LIST_LONG);
+	memset(list,0,LIST_LONG);
 	while(getchar()!='\n');
 	printf("LetterMode\n");
 	fflush(stdout);
-	const char**wait_ch=(const char**)calloc(ULL->size,sizeof(const char*));
+	const char**wait_ch=(const char**)calloc(size,sizeof(const char*));
 	if(wait_ch==NULL)
 	{
 		printf("NULL");
@@ -378,14 +371,14 @@ char to_lette(struct Struct*ULL)
 	}
 	do
 	{
-		ULL->size=1024;
-		ULL->count=0;
+		size=1024;
+		count=0;
 		do
 		{
-			if(ULL->size==ULL->count)
+			if(size==count)
 			{
-				ULL->size<<=1;
-				const char**fwait_ch=(const char**)realloc(wait_ch,ULL->size*sizeof(const char*));
+				size<<=1;
+				const char**fwait_ch=(const char**)realloc(wait_ch,size*sizeof(const char*));
 				if(fwait_ch==NULL)
 				{
 					printf("NULL");
@@ -399,335 +392,335 @@ char to_lette(struct Struct*ULL)
 				}
 				wait_ch=fwait_ch;
 			}
-			ULL->list[CIN_LIST]=(char)getchar();
-			if(ULL->list[CIN_LIST]>='a'&&ULL->list[CIN_LIST]<='z')
-				ULL->list[CIN_LIST]=(char)(ULL->list[CIN_LIST]-32);
-			switch(ULL->list[CIN_LIST])
+			list[CIN_LIST]=(char)getchar();
+			if(list[CIN_LIST]>='a'&&list[CIN_LIST]<='z')
+				list[CIN_LIST]=(char)(list[CIN_LIST]-32);
+			switch(list[CIN_LIST])
 			{
 				case' ':
-					wait_ch[ULL->count++]=" ";
-					wait_ch[ULL->count++]="\0";
+					wait_ch[count++]=" ";
+					wait_ch[count++]="\0";
 					continue;
 				case'\n':
-					wait_ch[ULL->count++]="\n";
-					wait_ch[ULL->count++]="\0";
+					wait_ch[count++]="\n";
+					wait_ch[count++]="\0";
 					continue;
 				case'!':
-					if(!(ULL->list[BOOLS_LIST]))
+					if(!(list[BOOLS_LIST]))
 						goto run;
-					wait_ch[ULL->count++]="-.-.--";
-					wait_ch[ULL->count++]=" ";
+					wait_ch[count++]="-.-.--";
+					wait_ch[count++]=" ";
 					continue;
 				default:
 					break;
 			}
-			if(ULL->list[CIN_LIST]>='A'&&ULL->list[CIN_LIST]<='Z')
+			if(list[CIN_LIST]>='A'&&list[CIN_LIST]<='Z')
 			{
-				wait_ch[ULL->count++]=ULL->morse_list[(unsigned char)(ULL->list[CIN_LIST]-'A'+FIRST_LETTER)];
-				wait_ch[ULL->count++]=" ";
+				wait_ch[count++]=morse_list[(unsigned char)(list[CIN_LIST]-'A'+FIRST_LETTER)];
+				wait_ch[count++]=" ";
 				continue;
 			}
-			if(ULL->list[CIN_LIST]>='0'&&ULL->list[CIN_LIST]<='9')
+			if(list[CIN_LIST]>='0'&&list[CIN_LIST]<='9')
 			{
-				wait_ch[ULL->count++]=ULL->morse_list[(unsigned char)(ULL->list[CIN_LIST]-'0'+FIRST_NUMBER)];
-				wait_ch[ULL->count++]=" ";
+				wait_ch[count++]=morse_list[(unsigned char)(list[CIN_LIST]-'0'+FIRST_NUMBER)];
+				wait_ch[count++]=" ";
 				continue;
 			}
-			if(ULL->list[CIN_LIST]=='['||ULL->list[CIN_LIST]=='#')
+			if(list[CIN_LIST]=='['||list[CIN_LIST]=='#')
 			{
-				ULL->list[IFIN_LIST]=getchar();
-				switch(ULL->list[IFIN_LIST])
+				list[IFIN_LIST]=getchar();
+				switch(list[IFIN_LIST])
 				{
 					case'e':
-						ULL->list[IFIN_LIST]=getchar();
-						if(ULL->list[IFIN_LIST]=='n')
+						list[IFIN_LIST]=getchar();
+						if(list[IFIN_LIST]=='n')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='d')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='d')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 								{
 									free(wait_ch);
 									wait_ch=NULL;
 									return'e';
 								}
-								if(ULL->list[IFIN_LIST]=='f')
+								if(list[IFIN_LIST]=='f')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='!')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='!')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 											goto run;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									continue;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								continue;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							continue;
 						}
-						if(ULL->list[IFIN_LIST]=='x')
+						if(list[IFIN_LIST]=='x')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='i')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='i')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='t')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='t')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 									{
 										free(wait_ch);
 										wait_ch=NULL;
 										return'e';
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									continue;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								continue;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							continue;
 						}
-						ungetc(ULL->list[IFIN_LIST],stdin);
+						ungetc(list[IFIN_LIST],stdin);
 						continue;
 					case'c':
-						ULL->list[IFIN_LIST]=getchar();
-						if(ULL->list[IFIN_LIST]=='h')
+						list[IFIN_LIST]=getchar();
+						if(list[IFIN_LIST]=='h')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='e')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='e')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='c')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='c')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='k')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='k')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 										{
 											free(wait_ch);
 											wait_ch=NULL;
 											return'c';
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										continue;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									continue;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								continue;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							continue;
 						}
-						ungetc(ULL->list[IFIN_LIST],stdin);
+						ungetc(list[IFIN_LIST],stdin);
 						continue;
 					case'm':
-						ULL->list[IFIN_LIST]=getchar();
-						if(ULL->list[IFIN_LIST]=='o')
+						list[IFIN_LIST]=getchar();
+						if(list[IFIN_LIST]=='o')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='r')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='r')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='s')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='s')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='e')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='e')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 										{
 											free(wait_ch);
 											wait_ch=NULL;
 											return'm';
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										continue;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									continue;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								continue;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							continue;
 						}
-						ungetc(ULL->list[IFIN_LIST],stdin);
+						ungetc(list[IFIN_LIST],stdin);
 						continue;
 					case'u':
-						ULL->list[IFIN_LIST]=getchar();
-						if(ULL->list[IFIN_LIST]=='s')
+						list[IFIN_LIST]=getchar();
+						if(list[IFIN_LIST]=='s')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='e')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='e')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='f')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='f')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='!')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='!')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 										{
-											ULL->list[BOOLS_LIST]=1;
+											list[BOOLS_LIST]=1;
 											continue;
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										continue;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									continue;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								continue;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							continue;
 						}
-						if(ULL->list[IFIN_LIST]=='n')
+						if(list[IFIN_LIST]=='n')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='u')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='u')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='f')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='f')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='!')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='!')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 										{
-											ULL->list[BOOLS_LIST]=0;
+											list[BOOLS_LIST]=0;
 											continue;
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										continue;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									continue;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								continue;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							continue;
 						}
-						ungetc(ULL->list[IFIN_LIST],stdin);
+						ungetc(list[IFIN_LIST],stdin);
 						continue;
 					case'b':
-						ULL->list[IFIN_LIST]=getchar();
-						if(ULL->list[IFIN_LIST]=='a')
+						list[IFIN_LIST]=getchar();
+						if(list[IFIN_LIST]=='a')
 						{
-							ULL->list[IFIN_LIST]=getchar();
-							if(ULL->list[IFIN_LIST]=='c')
+							list[IFIN_LIST]=getchar();
+							if(list[IFIN_LIST]=='c')
 							{
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='k')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='k')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 									{
-										if(ULL->count==0)
+										if(count==0)
 											continue;
-										wait_ch[--ULL->count]="\0";
+										wait_ch[--count]="\0";
 										continue;
 									}
-									if(ULL->list[IFIN_LIST]=='l')
+									if(list[IFIN_LIST]=='l')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]=='n')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]=='n')
 										{
-											ULL->list[IFIN_LIST]=getchar();
-											if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+											list[IFIN_LIST]=getchar();
+											if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 											{
-												if(ULL->count==0)
+												if(count==0)
 													continue;
-												while(wait_ch[--ULL->count]!=NULL)
+												while(wait_ch[--count]!=NULL)
 												{
-													if((*wait_ch[ULL->count])=='\n')
+													if((*wait_ch[count])=='\n')
 														break;
-													wait_ch[ULL->count]="\0";
-													if(ULL->count==0)
+													wait_ch[count]="\0";
+													if(count==0)
 														break;
 												}
 												continue;
 											}
-											ungetc(ULL->list[IFIN_LIST],stdin);
+											ungetc(list[IFIN_LIST],stdin);
 											continue;
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										continue;
 									}
-									if(ULL->list[IFIN_LIST]>='0'&&ULL->list[IFIN_LIST]<='9')
+									if(list[IFIN_LIST]>='0'&&list[IFIN_LIST]<='9')
 									{
-										if((unsigned int)((ULL->list[IFIN_LIST]-'0')*200)>(unsigned int)ULL->count)
-											ULL->list[IFIN_LIST]=((ULL->count/200)+'0');
-										ULL->count-=((ULL->list[IFIN_LIST]-'0')*200);
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]>='0'&&ULL->list[IFIN_LIST]<='9')
+										if((unsigned int)((list[IFIN_LIST]-'0')*200)>(unsigned int)count)
+											list[IFIN_LIST]=((count/200)+'0');
+										count-=((list[IFIN_LIST]-'0')*200);
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]>='0'&&list[IFIN_LIST]<='9')
 										{
-											if((unsigned int)((ULL->list[IFIN_LIST]-'0')*20)>(unsigned int)ULL->count)
-												ULL->list[IFIN_LIST]=((ULL->count/20)+'0');
-											ULL->count-=((ULL->list[IFIN_LIST]-'0')*20);
-											ULL->list[IFIN_LIST]=getchar();
-											if(ULL->list[IFIN_LIST]>='0'&&ULL->list[IFIN_LIST]<='9')
+											if((unsigned int)((list[IFIN_LIST]-'0')*20)>(unsigned int)count)
+												list[IFIN_LIST]=((count/20)+'0');
+											count-=((list[IFIN_LIST]-'0')*20);
+											list[IFIN_LIST]=getchar();
+											if(list[IFIN_LIST]>='0'&&list[IFIN_LIST]<='9')
 											{
-												if((unsigned int)((ULL->list[IFIN_LIST]-'0')*2)>(unsigned int)ULL->count)
-													ULL->list[IFIN_LIST]=((ULL->count/2)+'0');
-												ULL->count-=((ULL->list[IFIN_LIST]-'0')*2);
-												ULL->list[IFIN_LIST]=getchar();
-												if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+												if((unsigned int)((list[IFIN_LIST]-'0')*2)>(unsigned int)count)
+													list[IFIN_LIST]=((count/2)+'0');
+												count-=((list[IFIN_LIST]-'0')*2);
+												list[IFIN_LIST]=getchar();
+												if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 												{
-													wait_ch[ULL->count]="\0";
+													wait_ch[count]="\0";
 													continue;
 												}
-												ungetc(ULL->list[IFIN_LIST],stdin);
+												ungetc(list[IFIN_LIST],stdin);
 												continue;
 											}
-											ungetc(ULL->list[IFIN_LIST],stdin);
+											ungetc(list[IFIN_LIST],stdin);
 											continue;
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										continue;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									continue;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								continue;
 							}
-							ungetc(ULL->list[IFIN_LIST],stdin);
+							ungetc(list[IFIN_LIST],stdin);
 							continue;
 						}
-						ungetc(ULL->list[IFIN_LIST],stdin);
+						ungetc(list[IFIN_LIST],stdin);
 						continue;
 					default:
 						break;
 				}
 			}
-			for(ULL->list[COUNT_J_LIST]=FIRST_CHAR_FROM;ULL->list[COUNT_J_LIST]<(FIRST_CHAR_FROM+SET_CHAR);ULL->list[COUNT_J_LIST]++)
-				if(ULL->morse_char_list[ULL->list[COUNT_J_LIST]]==ULL->list[CIN_LIST])
+			for(list[COUNT_J_LIST]=FIRST_CHAR_FROM;list[COUNT_J_LIST]<(FIRST_CHAR_FROM+SET_CHAR);list[COUNT_J_LIST]++)
+				if(morse_char_list[list[COUNT_J_LIST]]==list[CIN_LIST])
 				{
-					wait_ch[ULL->count++]=ULL->morse_list[(ULL->list[COUNT_J_LIST]+FIRST_CHAR_TO)];
-					wait_ch[ULL->count++]=" ";
+					wait_ch[count++]=morse_list[(list[COUNT_J_LIST]+FIRST_CHAR_TO)];
+					wait_ch[count++]=" ";
 					goto finish;
 				}
-			if(ULL->size<(ULL->count+2))
+			if(size<(count+2))
 			{
-				ULL->size+=2;
-				const char**fwait_ch=(const char**)realloc(wait_ch,ULL->size*sizeof(const char*));
+				size+=2;
+				const char**fwait_ch=(const char**)realloc(wait_ch,size*sizeof(const char*));
 				if(fwait_ch==NULL)
 				{
 					printf("NULL");
@@ -741,27 +734,27 @@ char to_lette(struct Struct*ULL)
 				}
 				wait_ch=fwait_ch;
 			}
-			wait_ch[ULL->count++]="E";
-			wait_ch[ULL->count++]=" ";
+			wait_ch[count++]="E";
+			wait_ch[count++]=" ";
 			finish:;
 		}
 		while(1);
 		run:
-		wait_ch[ULL->count>0?--ULL->count:ULL->count]="\0";
-		for(ULL->size=0;ULL->size<ULL->count;ULL->size++)
+		wait_ch[count>0?--count:count]="\0";
+		for(size=0;size<count;size++)
 		{
-			if((*wait_ch[ULL->size])==' ')
+			if((*wait_ch[size])==' ')
 			{
 				putchar(' ');
 				continue;
 			}
-			else if((*wait_ch[ULL->size])=='\n')
+			else if((*wait_ch[size])=='\n')
 			{
 				putchar('\n');
 				continue;
 			}
 			else
-				printf("%s",wait_ch[ULL->size]);
+				printf("%s",wait_ch[size]);
 		}
 		fflush(stdout);
 		while(getchar()!='\n');
@@ -771,14 +764,14 @@ char to_lette(struct Struct*ULL)
 	wait_ch=NULL;
 	return'm';
 }
-char to_morse(struct Struct*ULL)
+char to_morse()
 {
-	memset(ULL->morse_static_cinch,0,CINCH_LONG);
-	memset(ULL->list,0,LIST_LONG);
+	memset(morse_static_cinch,0,CINCH_LONG);
+	memset(list,0,LIST_LONG);
 	while(getchar()!='\n');
 	printf("MorseMode\n");
 	fflush(stdout);
-	char*wait_ch=(char*)calloc(ULL->size,sizeof(char));
+	char*wait_ch=(char*)calloc(size,sizeof(char));
 	if(wait_ch==NULL)
 	{
 		printf("NULL");
@@ -792,17 +785,17 @@ char to_morse(struct Struct*ULL)
 	}
 	do
 	{
-		ULL->list[IFCIN_LIST]='0';
-		ULL->size=1024;
-		ULL->count=0;
+		list[IFCIN_LIST]='0';
+		size=1024;
+		count=0;
 		do
 		{
-			for(ULL->list[COUNT_I_LIST]=0;ULL->list[COUNT_I_LIST]<CINCH_IF_LONG;ULL->list[COUNT_I_LIST]++)
+			for(list[COUNT_I_LIST]=0;list[COUNT_I_LIST]<CINCH_IF_LONG;list[COUNT_I_LIST]++)
 			{
-				if(ULL->size==ULL->count)
+				if(size==count)
 				{
-					ULL->size<<=1;
-					char*fwait_ch=(char*)realloc(wait_ch,ULL->size);
+					size<<=1;
+					char*fwait_ch=(char*)realloc(wait_ch,size);
 					if(fwait_ch==NULL)
 					{
 						printf("NULL");
@@ -816,310 +809,310 @@ char to_morse(struct Struct*ULL)
 					}
 					wait_ch=fwait_ch;
 				}
-				ULL->list[CIN_LIST]=(unsigned char)getchar();
-				switch(ULL->list[CIN_LIST])
+				list[CIN_LIST]=(unsigned char)getchar();
+				switch(list[CIN_LIST])
 				{
 					case'?':
 					case'@':
-						for(ULL->list[COUNT_J_LIST]=48;ULL->list[COUNT_J_LIST]<58;ULL->list[COUNT_J_LIST]++)
-							printf("%c:%s\n",(unsigned char)ULL->list[COUNT_J_LIST],ULL->morse_list[(ULL->list[COUNT_J_LIST]-48)]);
-						for(ULL->list[COUNT_J_LIST]=65;ULL->list[COUNT_J_LIST]<91;ULL->list[COUNT_J_LIST]++)
-							printf("%c:%s\n",(unsigned char)ULL->list[COUNT_J_LIST],ULL->morse_list[(ULL->list[COUNT_J_LIST]-65)]);
-						for(ULL->list[COUNT_J_LIST]=FIRST_CHAR_FROM;ULL->list[COUNT_J_LIST]<(FIRST_CHAR_FROM+SET_CHAR);ULL->list[COUNT_J_LIST]++)
-							printf("%s:%s\n",ULL->morse_list[ULL->list[COUNT_J_LIST]],ULL->morse_list[(ULL->list[COUNT_J_LIST]+SET_CHAR)]);
+						for(list[COUNT_J_LIST]=48;list[COUNT_J_LIST]<58;list[COUNT_J_LIST]++)
+							printf("%c:%s\n",(unsigned char)list[COUNT_J_LIST],morse_list[(list[COUNT_J_LIST]-48)]);
+						for(list[COUNT_J_LIST]=65;list[COUNT_J_LIST]<91;list[COUNT_J_LIST]++)
+							printf("%c:%s\n",(unsigned char)list[COUNT_J_LIST],morse_list[(list[COUNT_J_LIST]-65)]);
+						for(list[COUNT_J_LIST]=FIRST_CHAR_FROM;list[COUNT_J_LIST]<(FIRST_CHAR_FROM+SET_CHAR);list[COUNT_J_LIST]++)
+							printf("%s:%s\n",morse_list[list[COUNT_J_LIST]],morse_list[(list[COUNT_J_LIST]+SET_CHAR)]);
 						fflush(stdout);
 						getchar();
 						goto run;
 					case'^':
 					case'+':
 					case'.':
-						ULL->morse_static_cinch[ULL->list[COUNT_I_LIST]]='.';
-						ULL->list[IFCIN_LIST]='0';
+						morse_static_cinch[list[COUNT_I_LIST]]='.';
+						list[IFCIN_LIST]='0';
 						continue;
 					case'_':
 					case'-':
 					case',':
-						ULL->morse_static_cinch[ULL->list[COUNT_I_LIST]]='-';
-						ULL->list[IFCIN_LIST]='0';
+						morse_static_cinch[list[COUNT_I_LIST]]='-';
+						list[IFCIN_LIST]='0';
 						continue;
 					default:
 						break;
 				}
-				if(ULL->list[CIN_LIST]==' '||ULL->list[CIN_LIST]=='\n'||ULL->list[CIN_LIST]=='!'||ULL->list[CIN_LIST]=='['||ULL->list[CIN_LIST]=='#')
+				if(list[CIN_LIST]==' '||list[CIN_LIST]=='\n'||list[CIN_LIST]=='!'||list[CIN_LIST]=='['||list[CIN_LIST]=='#')
 				{
-					if(ULL->morse_static_cinch[0]!='\0'&&ULL->list[IFCIN_LIST]=='0')
+					if(morse_static_cinch[0]!='\0'&&list[IFCIN_LIST]=='0')
 					{
-						if(ULL->morse_static_cinch[STD_MORSE_LIST_LETTER_LONG]=='\0')
+						if(morse_static_cinch[STD_MORSE_LIST_LETTER_LONG]=='\0')
 						{
-							for(ULL->list[COUNT_J_LIST]=FIRST_LETTER;ULL->list[COUNT_J_LIST]<(FIRST_LETTER+SET_LETTER);ULL->list[COUNT_J_LIST]++)
-								if(strcmp(ULL->morse_list[ULL->list[COUNT_J_LIST]],(const char*)ULL->morse_static_cinch)==0)
+							for(list[COUNT_J_LIST]=FIRST_LETTER;list[COUNT_J_LIST]<(FIRST_LETTER+SET_LETTER);list[COUNT_J_LIST]++)
+								if(strcmp(morse_list[list[COUNT_J_LIST]],(const char*)morse_static_cinch)==0)
 								{
-									wait_ch[ULL->count++]=(unsigned char)('A'+ULL->list[COUNT_J_LIST]);
+									wait_ch[count++]=(unsigned char)('A'+list[COUNT_J_LIST]);
 									goto check;
 								}
 							goto write_E;
 						}
-						for(ULL->list[COUNT_J_LIST]=FIRST_NUMBER;ULL->list[COUNT_J_LIST]<(FIRST_NUMBER+SET_NUMBER);ULL->list[COUNT_J_LIST]++)
-							if(strcmp(ULL->morse_list[ULL->list[COUNT_J_LIST]],(const char*)ULL->morse_static_cinch)==0)
+						for(list[COUNT_J_LIST]=FIRST_NUMBER;list[COUNT_J_LIST]<(FIRST_NUMBER+SET_NUMBER);list[COUNT_J_LIST]++)
+							if(strcmp(morse_list[list[COUNT_J_LIST]],(const char*)morse_static_cinch)==0)
 							{
-								wait_ch[ULL->count++]=(unsigned char)('0'+ULL->list[COUNT_J_LIST]-FIRST_NUMBER);
+								wait_ch[count++]=(unsigned char)('0'+list[COUNT_J_LIST]-FIRST_NUMBER);
 								goto check;
 							}
-						for(ULL->list[COUNT_J_LIST]=FIRST_CHAR_TO;ULL->list[COUNT_J_LIST]<(FIRST_CHAR_TO+SET_CHAR);ULL->list[COUNT_J_LIST]++)
-							if(strcmp(ULL->morse_list[ULL->list[COUNT_J_LIST]],(const char*)ULL->morse_static_cinch)==0)
+						for(list[COUNT_J_LIST]=FIRST_CHAR_TO;list[COUNT_J_LIST]<(FIRST_CHAR_TO+SET_CHAR);list[COUNT_J_LIST]++)
+							if(strcmp(morse_list[list[COUNT_J_LIST]],(const char*)morse_static_cinch)==0)
 							{
-								wait_ch[ULL->count++]=ULL->morse_char_list[(FIRST_CHAR_FROM+ULL->list[COUNT_J_LIST]-FIRST_CHAR_TO)];
+								wait_ch[count++]=morse_char_list[(FIRST_CHAR_FROM+list[COUNT_J_LIST]-FIRST_CHAR_TO)];
 								goto check;
 							}
 						write_E:
-						wait_ch[ULL->count++]='E';
+						wait_ch[count++]='E';
 					}
 					check:
-					if(ULL->list[CIN_LIST]==' ')
+					if(list[CIN_LIST]==' ')
 						goto run;
-					if(ULL->list[CIN_LIST]=='#')
+					if(list[CIN_LIST]=='#')
 					{
-						ULL->list[CIN_LIST]=getchar();
-						if(ULL->list[CIN_LIST]=='l'||ULL->list[CIN_LIST]=='e'||ULL->list[CIN_LIST]=='c'||ULL->list[CIN_LIST]=='b')
+						list[CIN_LIST]=getchar();
+						if(list[CIN_LIST]=='l'||list[CIN_LIST]=='e'||list[CIN_LIST]=='c'||list[CIN_LIST]=='b')
 						{
-							ungetc(ULL->list[CIN_LIST],stdin);
+							ungetc(list[CIN_LIST],stdin);
 							goto r;
 						}
-						ungetc(ULL->list[CIN_LIST],stdin);
-						wait_ch[ULL->count++]=' ';
+						ungetc(list[CIN_LIST],stdin);
+						wait_ch[count++]=' ';
 						goto run;
 					}
-					if(ULL->list[CIN_LIST]=='\n')
+					if(list[CIN_LIST]=='\n')
 					{
-						wait_ch[ULL->count++]='\n';
+						wait_ch[count++]='\n';
 						goto run;
 					}
-					if(ULL->list[CIN_LIST]=='!')
+					if(list[CIN_LIST]=='!')
 						goto finish;
 					r:
-					if(ULL->morse_static_cinch[0]=='\0')
+					if(morse_static_cinch[0]=='\0')
 					{
-						ULL->list[IFIN_LIST]=getchar();
-						switch(ULL->list[IFIN_LIST])
+						list[IFIN_LIST]=getchar();
+						switch(list[IFIN_LIST])
 						{
 							case'e':
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='n')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='n')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='d')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='d')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 										{
 											free(wait_ch);
 											wait_ch=NULL;
 											return'e';
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										goto run;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									goto run;
 								}
-								if(ULL->list[IFIN_LIST]=='x')
+								if(list[IFIN_LIST]=='x')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='i')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='i')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]=='t')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]=='t')
 										{
-											ULL->list[IFIN_LIST]=getchar();
-											if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+											list[IFIN_LIST]=getchar();
+											if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 											{
 												free(wait_ch);
 												wait_ch=NULL;
 												return'e';
 											}
-											ungetc(ULL->list[IFIN_LIST],stdin);
+											ungetc(list[IFIN_LIST],stdin);
 											goto run;
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										goto run;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									goto run;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								goto run;
 							case'c':
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='h')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='h')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='e')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='e')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]=='c')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]=='c')
 										{
-											ULL->list[IFIN_LIST]=getchar();
-											if(ULL->list[IFIN_LIST]=='k')
+											list[IFIN_LIST]=getchar();
+											if(list[IFIN_LIST]=='k')
 											{
-												ULL->list[IFIN_LIST]=getchar();
-												if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+												list[IFIN_LIST]=getchar();
+												if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 												{
 													free(wait_ch);
 													wait_ch=NULL;
 													return'c';
 												}
-												ungetc(ULL->list[IFIN_LIST],stdin);
+												ungetc(list[IFIN_LIST],stdin);
 												goto run;
 											}
-											ungetc(ULL->list[IFIN_LIST],stdin);
+											ungetc(list[IFIN_LIST],stdin);
 											goto run;
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										goto run;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									goto run;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								goto run;
 							case'l':
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='e')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='e')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='t')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='t')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]=='t')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]=='t')
 										{
-											ULL->list[IFIN_LIST]=getchar();
-											if(ULL->list[IFIN_LIST]=='e')
+											list[IFIN_LIST]=getchar();
+											if(list[IFIN_LIST]=='e')
 											{
-												ULL->list[IFIN_LIST]=getchar();
-												if(ULL->list[IFIN_LIST]=='r')
+												list[IFIN_LIST]=getchar();
+												if(list[IFIN_LIST]=='r')
 												{
-													ULL->list[IFIN_LIST]=getchar();
-													if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+													list[IFIN_LIST]=getchar();
+													if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 													{
 														free(wait_ch);
 														wait_ch=NULL;
 														return'l';
 													}
-													ungetc(ULL->list[IFIN_LIST],stdin);
+													ungetc(list[IFIN_LIST],stdin);
 													goto run;
 												}
-												ungetc(ULL->list[IFIN_LIST],stdin);
+												ungetc(list[IFIN_LIST],stdin);
 												goto run;
 											}
-											ungetc(ULL->list[IFIN_LIST],stdin);
+											ungetc(list[IFIN_LIST],stdin);
 											goto run;
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										goto run;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									goto run;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								goto run;
 							case'b':
-								ULL->list[IFIN_LIST]=getchar();
-								if(ULL->list[IFIN_LIST]=='a')
+								list[IFIN_LIST]=getchar();
+								if(list[IFIN_LIST]=='a')
 								{
-									ULL->list[IFIN_LIST]=getchar();
-									if(ULL->list[IFIN_LIST]=='c')
+									list[IFIN_LIST]=getchar();
+									if(list[IFIN_LIST]=='c')
 									{
-										ULL->list[IFIN_LIST]=getchar();
-										if(ULL->list[IFIN_LIST]=='k')
+										list[IFIN_LIST]=getchar();
+										if(list[IFIN_LIST]=='k')
 										{
-											ULL->list[IFIN_LIST]=getchar();
-											if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+											list[IFIN_LIST]=getchar();
+											if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 											{
-												wait_ch[(ULL->count>0?--ULL->count:ULL->count)]='\0';
+												wait_ch[(count>0?--count:count)]='\0';
 												goto run;
 											}
-											if(ULL->list[IFIN_LIST]=='l')
+											if(list[IFIN_LIST]=='l')
 											{
-												ULL->list[IFIN_LIST]=getchar();
-												if(ULL->list[IFIN_LIST]=='n')
+												list[IFIN_LIST]=getchar();
+												if(list[IFIN_LIST]=='n')
 												{
-													ULL->list[IFIN_LIST]=getchar();
-													if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+													list[IFIN_LIST]=getchar();
+													if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 													{
-														if(ULL->count==0)
+														if(count==0)
 															goto run;
-														while(wait_ch[--ULL->count]!='\n')
+														while(wait_ch[--count]!='\n')
 														{
-															wait_ch[ULL->count]='\0';
-															if(ULL->count==0)
+															wait_ch[count]='\0';
+															if(count==0)
 																break;
 														}
 														goto run;
 													}
-													ungetc(ULL->list[IFIN_LIST],stdin);
+													ungetc(list[IFIN_LIST],stdin);
 													goto run;
 												}
-												ungetc(ULL->list[IFIN_LIST],stdin);
+												ungetc(list[IFIN_LIST],stdin);
 												goto run;
 											}
-											if(ULL->list[IFIN_LIST]>='0'&&ULL->list[IFIN_LIST]<='9')
+											if(list[IFIN_LIST]>='0'&&list[IFIN_LIST]<='9')
 											{
-												if((unsigned int)(ULL->list[IFIN_LIST]-'0')*100>(unsigned int)ULL->count)
-													ULL->list[IFIN_LIST]=((ULL->count/100)+'0');
-												ULL->count-=((ULL->list[IFIN_LIST]-'0')*100);
-												ULL->list[IFIN_LIST]=getchar();
-												if(ULL->list[IFIN_LIST]>='0'&&ULL->list[IFIN_LIST]<='9')
+												if((unsigned int)(list[IFIN_LIST]-'0')*100>(unsigned int)count)
+													list[IFIN_LIST]=((count/100)+'0');
+												count-=((list[IFIN_LIST]-'0')*100);
+												list[IFIN_LIST]=getchar();
+												if(list[IFIN_LIST]>='0'&&list[IFIN_LIST]<='9')
 												{
-													if((unsigned int)((ULL->list[IFIN_LIST]-'0')*10)>(unsigned int)ULL->count)
-														ULL->list[IFIN_LIST]=((ULL->count/10)+'0');
-													ULL->count-=((ULL->list[IFIN_LIST]-'0')*10);
-													ULL->list[IFIN_LIST]=getchar();
-													if(ULL->list[IFIN_LIST]>='0'&&ULL->list[IFIN_LIST]<='9')
+													if((unsigned int)((list[IFIN_LIST]-'0')*10)>(unsigned int)count)
+														list[IFIN_LIST]=((count/10)+'0');
+													count-=((list[IFIN_LIST]-'0')*10);
+													list[IFIN_LIST]=getchar();
+													if(list[IFIN_LIST]>='0'&&list[IFIN_LIST]<='9')
 													{
-														if((unsigned int)(ULL->list[IFIN_LIST]-'0')>(unsigned int)ULL->count)
-															ULL->list[IFIN_LIST]=((ULL->count)+'0');
-														ULL->count-=(ULL->list[IFIN_LIST]-'0');
-														ULL->list[IFIN_LIST]=getchar();
-														if(ULL->list[IFIN_LIST]==']'||ULL->list[IFIN_LIST]=='#')
+														if((unsigned int)(list[IFIN_LIST]-'0')>(unsigned int)count)
+															list[IFIN_LIST]=((count)+'0');
+														count-=(list[IFIN_LIST]-'0');
+														list[IFIN_LIST]=getchar();
+														if(list[IFIN_LIST]==']'||list[IFIN_LIST]=='#')
 														{
-															wait_ch[ULL->count]='\0';
+															wait_ch[count]='\0';
 															goto run;
 														}
-														ungetc(ULL->list[IFIN_LIST],stdin);
+														ungetc(list[IFIN_LIST],stdin);
 														goto run;
 													}
-													ungetc(ULL->list[IFIN_LIST],stdin);
+													ungetc(list[IFIN_LIST],stdin);
 													goto run;
 												}
-												ungetc(ULL->list[IFIN_LIST],stdin);
+												ungetc(list[IFIN_LIST],stdin);
 												goto run;
 											}
-											ungetc(ULL->list[IFIN_LIST],stdin);
+											ungetc(list[IFIN_LIST],stdin);
 											goto run;
 										}
-										ungetc(ULL->list[IFIN_LIST],stdin);
+										ungetc(list[IFIN_LIST],stdin);
 										goto run;
 									}
-									ungetc(ULL->list[IFIN_LIST],stdin);
+									ungetc(list[IFIN_LIST],stdin);
 									goto run;
 								}
-								ungetc(ULL->list[IFIN_LIST],stdin);
+								ungetc(list[IFIN_LIST],stdin);
 								goto run;
 							default:
 								break;
 						}
 					}
 					run:
-					memset(ULL->morse_static_cinch,0,CINCH_LONG);
-					ULL->list[IFCIN_LIST]='1';
+					memset(morse_static_cinch,0,CINCH_LONG);
+					list[IFCIN_LIST]='1';
 					break;
 				}
 			}
 		}
 		while(1);
 		finish:
-		memset(ULL->morse_static_cinch,0,CINCH_LONG);
-		wait_ch[ULL->count]='\0';
+		memset(morse_static_cinch,0,CINCH_LONG);
+		wait_ch[count]='\0';
 		printf("%s",wait_ch);
 		fflush(stdout);
 		while(getchar()!='\n');
@@ -1130,7 +1123,6 @@ char to_morse(struct Struct*ULL)
 }
 int main(void)
 {
-	struct Struct ULL;
 	static unsigned char endbool=0;
 	printf("Press Enter or help ::");
 	fflush(stdout);
@@ -1152,8 +1144,8 @@ int main(void)
 					printf("Press [back]   or #back#   or [back#   or #back]   to   delete one char before *this\n");
 					printf("Press [backln] or #backln# or [backln# or #backln] to   delete this line char\n");
 					printf("Press [back%%d] or #back%%d# or [back%%d# or #back%%d] %%d=[000,999] delete %%d char\n");
-					printf("Press [end]    or #end#    or [end#    or #end]    to   End this .exe\n");
-					printf("Press [exit]   or #exit#   or [exit#   or #exit]   to   End this .exe\n");
+					printf("Press [end]    or #end#    or [end#    or   #end]  to   End this .exe\n");
+					printf("Press [exit]   or #exit#   or [exit#   or   #exit] to   End this .exe\n");
 					printf("Attention '!' is one char type of '!' no three char type of ''!''\n");
 					printf("Must not Press 'EOF' it is undefine\n");
 					printf("Should not Press no one char it is define but read by one bit for once\n");
@@ -1181,16 +1173,16 @@ int main(void)
 	else
 		ungetc('\n',stdin);
 	to_morse:
-	ULL.size=1024,ULL.count=0;
-	endbool=to_morse(&ULL);
+	size=1024,count=0;
+	endbool=to_morse();
 	goto check;
 	to_lette:
-	ULL.size=1024,ULL.count=0;
-	endbool=to_lette(&ULL);
+	size=1024,count=0;
+	endbool=to_lette();
 	goto check;
 	to_check:
-	ULL.size=1024,ULL.count=0;
-	endbool=to_check(&ULL);
+	size=1024,count=0;
+	endbool=to_check();
 	goto check;
 	check:
 	switch(endbool)
